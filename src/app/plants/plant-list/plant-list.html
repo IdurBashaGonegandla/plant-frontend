@@ -1,0 +1,53 @@
+
+<div class="min-h-screen bg-green-50 p-6 md:p-10">
+
+  <h1 class="mb-2 text-center text-3xl font-bold text-green-800">
+    Our Plants
+  </h1>
+
+  <p class="mb-10 text-center text-gray-600">
+    Bring nature into your home
+  </p>
+
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+    <div
+      *ngFor="let plant of plants()"
+      class="overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+    >
+
+      <!-- Plant Image -->
+      <div class="h-56 overflow-hidden bg-gray-100">
+        <img
+          [src]="plant.imageUrl"
+          [alt]="plant.name"
+          class="h-full w-full object-cover transition duration-500 hover:scale-110"
+        />
+      </div>
+
+      <!-- Plant Details -->
+      <div class="p-5">
+
+        <p class="mb-2 text-sm font-medium text-green-600">
+          Plant #{{ plant.id }}
+        </p>
+
+        <h2 class="mb-2 text-xl font-bold text-gray-800">
+          {{ plant.name }}
+        </h2>
+
+        <p class="mb-4 text-2xl font-bold text-green-700">
+          ₹{{ plant.price }}
+        </p>
+
+        <button
+          class="w-full rounded-lg bg-green-700 px-4 py-3 font-semibold text-white transition hover:bg-green-800"
+        >
+          View Details
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>
